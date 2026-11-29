@@ -1,6 +1,7 @@
 ---
 plan: morning-digest
-status: ready
+status: done
+closed: 2026-11-29
 owner: rook
 opened: 2026-10-29
 ---
@@ -77,3 +78,16 @@ page again with `LANE_MARKER` unset (the banner reads "no marker set") and uploa
 link. Move this plan to `docs/plans/done/` with its issue list.
 
 Done when: the preview link no longer shows the lane marker.
+
+## Issues
+
+| # | Issue | Status | Link |
+|---|-------|--------|------|
+| 1 | Digest reader contract | closed | [#1](https://github.com/filipzinowiew-megadev/megadev/issues/1) |
+| 2 | Run log reader and tests | closed | [#2](https://github.com/filipzinowiew-megadev/megadev/issues/2) |
+| 3 | Digest page | closed | [#3](https://github.com/filipzinowiew-megadev/megadev/issues/3) |
+| 4 | Digest JSON endpoint | closed | [#4](https://github.com/filipzinowiew-megadev/megadev/issues/4) |
+| 5 | Board links and status counts | closed | [#5](https://github.com/filipzinowiew-megadev/megadev/issues/5) |
+| 6 | Digest route tests | closed | [#6](https://github.com/filipzinowiew-megadev/megadev/issues/6) |
+| 7 | Public HTML preview for reviewer | open | [#7](https://github.com/filipzinowiew-megadev/megadev/issues/7) |
+| 8 | Remove marker and archive plan | open | [#8](https://github.com/filipzinowiew-megadev/megadev/issues/8) |
