@@ -89,5 +89,5 @@ Done when: the preview link no longer shows the lane marker.
 | 4 | Digest JSON endpoint | closed | [#4](https://github.com/filipzinowiew-megadev/megadev/issues/4) |
 | 5 | Board links and status counts | closed | [#5](https://github.com/filipzinowiew-megadev/megadev/issues/5) |
 | 6 | Digest route tests | closed | [#6](https://github.com/filipzinowiew-megadev/megadev/issues/6) |
-| 7 | Public HTML preview for reviewer | open | [#7](https://github.com/filipzinowiew-megadev/megadev/issues/7) |
-| 8 | Remove marker and archive plan | open | [#8](https://github.com/filipzinowiew-megadev/megadev/issues/8) |
+| 7 | Public HTML preview for reviewer | closed | [#7](https://github.com/filipzinowiew-megadev/megadev/issues/7) |
+| 8 | Remove marker and archive plan | closed | [#8](https://github.com/filipzinowiew-megadev/megadev/issues/8) |
