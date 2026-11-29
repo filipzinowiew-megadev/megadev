@@ -9,7 +9,4 @@ export type DigestRow = {
   lastAt: string;
 };
 
-export declare function readNight(
-  runsDir: string,
-  night: string,
-): { rows: DigestRow[]; badLines: number };
+export { readNight } from './reader.js';
