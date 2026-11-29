@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { DigestRow } from './types.js';
+import type { DigestRow, RunCounts } from './types.js';
 
 type RunRecord = {
   at: string;
@@ -42,6 +42,34 @@ function parseRunRecord(line: string): RunRecord | null {
     owner: record.owner,
     ...(typeof record.error === 'string' ? { error: record.error } : {}),
   };
+}
+
+export function readNightCounts(runsDir: string, night: string): RunCounts | null {
+  let contents: string;
+
+  try {
+    contents = readFileSync(join(runsDir, `${night}.jsonl`), 'utf8');
+  } catch (error) {
+    if (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      error.code === 'ENOENT'
+    ) {
+      return null;
+    }
+    throw error;
+  }
+
+  const counts: RunCounts = { ok: 0, retry: 0, fail: 0 };
+  for (const line of contents.split(/\r?\n/)) {
+    if (line.trim() === '') continue;
+
+    const record = parseRunRecord(line);
+    if (record !== null) counts[record.status] += 1;
+  }
+
+  return counts;
 }
 
 export function readNight(runsDir: string, night: string): { rows: DigestRow[]; badLines: number } {

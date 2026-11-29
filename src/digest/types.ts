@@ -9,4 +9,10 @@ export type DigestRow = {
   lastAt: string;
 };
 
+export type RunCounts = {
+  ok: number;
+  retry: number;
+  fail: number;
+};
+
 export { readNight } from './reader.js';

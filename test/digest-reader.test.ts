@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { readNight } from '../src/digest/reader.js';
+import { readNight, readNightCounts } from '../src/digest/reader.js';
 
 const temporaryDirectories: string[] = [];
 
@@ -115,5 +115,33 @@ describe('readNight', () => {
     readNight('runs', '2026-10-28');
 
     expect(readFileSync(fixturePath, 'utf8')).toBe(before);
+  });
+});
+
+describe('readNightCounts', () => {
+  it('counts each valid record status and ignores malformed lines', () => {
+    const counts = readNightCounts('runs', '2026-10-28');
+
+    expect(counts).toEqual({ ok: 10, retry: 4, fail: 1 });
+  });
+
+  it('ignores malformed and blank lines when counting', () => {
+    const runsDir = createRunsDir();
+    writeFileSync(
+      join(runsDir, '2026-10-28.jsonl'),
+      [
+        '{"at":"2026-10-28T01:00:00+01:00","job":"job/a","status":"retry","owner":null}',
+        'not json',
+        '{"at":"2026-10-28T01:01:00+01:00","job":"job/a","status":"ok","owner":null}',
+        '{"at":"2026-10-28T01:02:00+01:00","job":"job/b","status":"unknown","owner":"rook"}',
+        '',
+      ].join('\n'),
+    );
+
+    expect(readNightCounts(runsDir, '2026-10-28')).toEqual({ ok: 1, retry: 1, fail: 0 });
+  });
+
+  it('returns missing counts when a night file is gone', () => {
+    expect(readNightCounts(createRunsDir(), '2026-10-28')).toBeNull();
   });
 });
