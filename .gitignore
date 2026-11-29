@@ -3,3 +3,6 @@ var/
 .env
 *.png
 .claude/skills
+
+# Local S01E04 record; never publish it.
+.challenge-log.md
