@@ -17,7 +17,11 @@ export function createApp(config: RigConfig = loadConfig()) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(night)) return c.notFound();
 
     try {
-      return c.json(readNight(config.runsDir, night));
+      const digest = readNight(config.runsDir, night);
+      digest.rows.sort((left, right) =>
+        left.job < right.job ? -1 : left.job > right.job ? 1 : 0,
+      );
+      return c.json(digest);
     } catch (error) {
       if (
         typeof error === 'object' &&
